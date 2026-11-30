@@ -69,7 +69,7 @@ struct ContentView: View {
                     Circle().fill(Color.green).frame(width: 5, height: 5)
                     Text("联系微信：")
                         .font(.system(size: 11.5))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     + Text("weixinmojian")
                         .font(.system(size: 11.5, weight: .semibold, design: .monospaced))
                         .foregroundColor(.white)
@@ -82,7 +82,7 @@ struct ContentView: View {
 
                 Text("v2.0")
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
 
             HStack(spacing: 13) {
@@ -92,7 +92,7 @@ struct ContentView: View {
                         .font(.system(size: 20, weight: .semibold, design: .rounded))
                     Text("链接去水印 · 音视频转文字")
                         .font(.system(size: 11.5))
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 Spacer()
             }
@@ -110,7 +110,7 @@ struct ContentView: View {
                                          startPoint: .topLeading, endPoint: .bottomTrailing))
                     .overlay(Image(systemName: "drop.fill")
                         .font(.system(size: size * 0.42))
-                        .foregroundStyle(Palette.cyan))
+                        .foregroundColor(Palette.cyan))
             }
         }
         .frame(width: size, height: size)
@@ -128,7 +128,7 @@ struct ContentView: View {
                 Spacer()
                 Text("整段口令也行")
                     .font(.system(size: 11))
-                    .foregroundStyle(.tertiary)
+                    .foregroundColor(Color.secondary.opacity(0.7))
             }
 
             TextEditor(text: $model.input)
@@ -144,7 +144,7 @@ struct ContentView: View {
                     if model.input.isEmpty {
                         Text("抖音 / 快手 / 小红书 / B站 / 红果，链接贴进来")
                             .font(.system(size: 14))
-                            .foregroundStyle(.secondary.opacity(0.65))
+                            .foregroundColor(.secondary.opacity(0.65))
                             .padding(.horizontal, 14).padding(.vertical, 17)
                             .allowsHitTesting(false)
                     }
@@ -188,12 +188,12 @@ struct ContentView: View {
                     .font(.system(size: 11, weight: .bold))
                     .padding(.horizontal, 9).padding(.vertical, 3)
                     .background(Color.green.opacity(0.18), in: Capsule())
-                    .foregroundStyle(.green)
+                    .foregroundColor(.green)
                 Spacer()
                 if info.watermarkFree {
                     Text("原生无水印")
                         .font(.system(size: 11))
-                        .foregroundStyle(.green)
+                        .foregroundColor(.green)
                 }
             }
 
@@ -206,7 +206,7 @@ struct ContentView: View {
             if !info.author.isEmpty {
                 Text("@\(info.author)")
                     .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
 
             HStack(spacing: 14) {
@@ -221,10 +221,10 @@ struct ContentView: View {
                 }
             }
             .font(.system(size: 11.5))
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
 
             ForEach(info.notes, id: \.self) { n in
-                Text("· \(n)").font(.system(size: 11)).foregroundStyle(.secondary)
+                Text("· \(n)").font(.system(size: 11)).foregroundColor(.secondary)
             }
 
             Button {
@@ -251,11 +251,11 @@ struct ContentView: View {
             ProgressView(value: model.progress)
                 .tint(Palette.pink)
             HStack {
-                Text(model.status).font(.system(size: 12)).foregroundStyle(.secondary)
+                Text(model.status).font(.system(size: 12)).foregroundColor(.secondary)
                 Spacer()
                 Text("\(Int(model.progress * 100))%")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Palette.pink)
+                    .foregroundColor(Palette.pink)
             }
         }
         .padding(15)
@@ -265,7 +265,7 @@ struct ContentView: View {
     private func errorCard(_ text: String) -> some View {
         HStack(alignment: .top, spacing: 9) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
+                .foregroundColor(.orange)
                 .font(.system(size: 13))
             Text(text)
                 .font(.system(size: 12.5))
@@ -284,14 +284,14 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 Image(systemName: "text.quote")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Palette.cyan)
+                    .foregroundColor(Palette.cyan)
                 Text("音视频转文字")
                     .font(.system(size: 13, weight: .semibold))
                 Spacer()
             }
             Text("转文字要跑本地语音模型（约 250MB、很吃 CPU），手机端放在网页版里。电脑上双击程序，或填一个网页版地址，手机浏览器也能直接用。")
                 .font(.system(size: 11.5))
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             if model.webAppURL.isEmpty {
@@ -343,7 +343,7 @@ struct ContentView: View {
     private func tip(_ t: String) -> some View {
         Text(t)
             .font(.system(size: 11.5))
-            .foregroundStyle(.secondary)
+            .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -380,12 +380,12 @@ struct ContentView: View {
                     HStack {
                         Text("版本")
                         Spacer()
-                        Text("2.0 · 正式版").foregroundStyle(.secondary)
+                        Text("2.0 · 正式版").foregroundColor(.secondary)
                     }
                     HStack {
                         Text("联系微信")
                         Spacer()
-                        Text("weixinmojian").foregroundStyle(.secondary)
+                        Text("weixinmojian").foregroundColor(.secondary)
                     }
                 } header: {
                     Text("关于")
