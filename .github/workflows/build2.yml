@@ -1,0 +1,61 @@
+name: build-ipa-m15
+
+# 备用：macos-13 排队太久时，用 macos-15 再打一份（同样的产物）
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build2.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          uname -m
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (no code signing)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project WatermarkApp.xcodeproj \
+            -scheme WatermarkApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -archivePath build/WatermarkApp.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS=""
+
+      - name: Package unsigned .ipa
+        run: |
+          cd build
+          rm -rf Payload WatermarkApp.ipa
+          mkdir Payload
+          cp -R WatermarkApp.xcarchive/Products/Applications/WatermarkApp.app Payload/
+          zip -qry WatermarkApp.ipa Payload
+          ls -lh WatermarkApp.ipa
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatermarkApp-ipa-m15
+          path: build/WatermarkApp.ipa
+          retention-days: 30
