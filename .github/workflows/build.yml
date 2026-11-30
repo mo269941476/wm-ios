@@ -1,0 +1,59 @@
+name: build-unsighed-ipa
+
+# 在 GitHub 上免费编译出未签名 .ipa（不需要 Mac）
+# 用法：把这个 ios/ 目录作为仓库根推上去，然后 Actions 里手动 Run workflow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (no code signing)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project WatermarkApp.xcodeproj \
+            -scheme WatermarkApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -archivePath build/WatermarkApp.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS=""
+
+      - name: Package unsigned .ipa
+        run: |
+          cd build
+          rm -rf Payload WatermarkApp.ipa
+          mkdir Payload
+          cp -R WatermarkApp.xcarchive/Products/Applications/WatermarkApp.app Payload/
+          zip -qry WatermarkApp.ipa Payload
+          ls -lh WatermarkApp.ipa
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatermarkApp-ipa
+          path: build/WatermarkApp.ipa
+          retention-days: 30
